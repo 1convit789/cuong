@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add-in Word: Trợ lý AI · Soạn văn bản triển khai
+     Nếu đặt file ở địa chỉ khác, thay toàn bộ https://1convit789.github.io/cuong/word-addin/ bằng địa chỉ mới. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>a7c4e2d9-3b1f-4c8e-b6a2-7d9e0f1c2b35</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Dai ly thue Bigbang VN</ProviderName>
+  <DefaultLocale>vi-VN</DefaultLocale>
+  <DisplayName DefaultValue="Soạn văn bản đúng thể thức"/>
+  <Description DefaultValue="Soạn Kế hoạch, Công văn, Hướng dẫn, Thông báo đúng thể thức HD 05 / NĐ 30 ngay trong Word."/>
+  <IconUrl DefaultValue="https://1convit789.github.io/cuong/word-addin/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://1convit789.github.io/cuong/word-addin/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://1convit789.github.io/cuong/word-addin/taskpane.html"/>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://1convit789.github.io/cuong/word-addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="T.Title"/>
+            <Description resid="T.Desc"/>
+            <LearnMoreUrl resid="U.Pane"/>
+          </GetStarted>
+          <FunctionFile resid="U.Pane"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="BB.Group">
+                <Label resid="T.Group"/>
+                <Icon>
+                  <bt:Image size="16" resid="I.16"/>
+                  <bt:Image size="32" resid="I.32"/>
+                  <bt:Image size="80" resid="I.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="BB.Open">
+                  <Label resid="T.Button"/>
+                  <Supertip>
+                    <Title resid="T.Button"/>
+                    <Description resid="T.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="I.16"/>
+                    <bt:Image size="32" resid="I.32"/>
+                    <bt:Image size="80" resid="I.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>BBSoanVB</TaskpaneId>
+                    <SourceLocation resid="U.Pane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="I.16" DefaultValue="https://1convit789.github.io/cuong/word-addin/assets/icon-16.png"/>
+        <bt:Image id="I.32" DefaultValue="https://1convit789.github.io/cuong/word-addin/assets/icon-32.png"/>
+        <bt:Image id="I.80" DefaultValue="https://1convit789.github.io/cuong/word-addin/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="U.Pane" DefaultValue="https://1convit789.github.io/cuong/word-addin/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="T.Title" DefaultValue="Soạn văn bản triển khai"/>
+        <bt:String id="T.Group" DefaultValue="Thể thức"/>
+        <bt:String id="T.Button" DefaultValue="Soạn văn bản"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="T.Desc" DefaultValue="Tạo văn bản đúng thể thức và chuẩn hóa thể thức ngay trong Word."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

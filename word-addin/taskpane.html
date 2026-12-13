@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thể thức văn bản</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+:root{--bg:#f3f4f5;--ink:#111214;--mut:#5d6168;--ln:#d3d6da;--acc:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:#111214;color:#fff;padding:11px 12px}
+header h1{font-size:15px;font-weight:600;margin:0}
+header p{margin:1px 0 0;font-size:12px;color:#b9bcc2}
+.wrap{padding:8px}
+.sec{background:#fff;border:1px solid var(--ln);border-radius:9px;margin-bottom:8px}
+.sec>summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between}
+.sec>summary::after{content:"▾"}.sec:not([open])>summary::after{content:"▸"}
+.in{padding:0 12px 12px}
+label{display:block;font-size:12px;color:var(--mut);margin:7px 0 3px}
+label small{float:right}
+input,textarea{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--ln);border-radius:6px;background:#fff;color:inherit}
+textarea{resize:vertical;min-height:46px}
+#body{min-height:130px;font-family:"Times New Roman",serif;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;padding:6px 7px;border:1px solid var(--ln);border-radius:6px;background:#fff;cursor:pointer;font:inherit}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.big{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:left;margin-top:8px}
+.big small{display:block;font-weight:400;opacity:.9;font-size:11.5px}
+.big.dark{background:#1f4fd8}
+.btn{width:100%;padding:8px;border:1px solid var(--ink);border-radius:7px;background:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.lnk{background:none;border:0;color:var(--acc);cursor:pointer;padding:4px 0;font:inherit;font-size:12.5px}
+.st{font-size:12px;color:var(--mut);margin-top:6px;min-height:1em}
+.st.err{color:#c4161c}
+.hint{font-size:11.5px;color:var(--mut);margin-top:4px}
+</style>
+</head>
+<body>
+<header><h1>Thể thức văn bản</h1><p>Soạn văn bản đúng thể thức HD 05 · NĐ 30</p></header>
+<div class="wrap">
+
+<details class="sec" id="dvBox">
+  <summary>Nhóm và đơn vị ban hành</summary>
+  <div class="in">
+    <label>Khối</label>
+    <div class="seg" id="khoi"><button type="button" data-v="DANG">Đảng</button><button type="button" data-v="NN">Chính quyền</button></div>
+    <label for="capTren">Cơ quan cấp trên trực tiếp</label><input id="capTren">
+    <div class="row">
+      <div><label for="coQuan">Tên đơn vị</label><input id="coQuan"></div>
+      <div><label for="kyHieu">Chữ viết tắt</label><input id="kyHieu"></div>
+    </div>
+    <label for="diaDanh">Địa danh</label><input id="diaDanh">
+    <label for="quyen">Thẩm quyền ký <small>mỗi dòng một dòng</small></label><textarea id="quyen"></textarea>
+    <label for="nguoiKy">Người ký</label><input id="nguoiKy">
+    <label for="noiNhan">Nơi nhận mặc định <small>mỗi dòng một nơi</small></label><textarea id="noiNhan"></textarea>
+    <div class="hint">Được nhớ trên máy này cho lần sau.</div>
+  </div>
+</details>
+
+<details class="sec" open>
+  <summary>Văn bản đang mở</summary>
+  <div class="in">
+    <button class="big dark" id="fmtSel" type="button"><span>✓</span><span>Chuẩn hóa thể thức<small>Bôi đen phần nội dung rồi bấm: font, cỡ chữ, căn lề, đề mục</small></span></button>
+    <button class="btn" id="fmtAll" type="button">Đổi font toàn văn bản sang Times New Roman</button>
+    <div class="st" id="st1"></div>
+  </div>
+</details>
+
+<details class="sec" open>
+  <summary>Tạo văn bản mới</summary>
+  <div class="in">
+    <div class="seg" id="loai"><button type="button" data-v="KH">Kế hoạch</button><button type="button" data-v="CV">Công văn</button><button type="button" data-v="HD">Hướng dẫn</button><button type="button" data-v="TB">Thông báo</button></div>
+    <label for="trichYeu">Trích yếu</label><textarea id="trichYeu" placeholder="triển khai thực hiện Kế hoạch số … của … về …"></textarea>
+    <div id="kgWrap" hidden><label for="kinhGui">Kính gửi <small>mỗi dòng một nơi</small></label><textarea id="kinhGui"></textarea></div>
+    <div class="row">
+      <div><label for="so">Số <small>trống = điền sau</small></label><input id="so"></div>
+      <div><label for="ngay">Ngày</label><input id="ngay" type="date"></div>
+    </div>
+    <label for="body">Nội dung <small>để trống = khung mẫu</small></label>
+    <textarea id="body" placeholder="Mỗi đoạn một dòng. Dòng bắt đầu I. / 1. / a) tự thành đề mục. [ … ] tô vàng."></textarea>
+    <button class="lnk" id="skel" type="button">Chèn khung mẫu vào ô nội dung</button>
+    <button class="big" id="mkNew" type="button"><span>＋</span><span>Tạo văn bản<small>Mở thành tài liệu Word mới</small></span></button>
+    <button class="btn" id="mkHere" type="button">Chèn vào vị trí con trỏ</button>
+    <div class="st" id="st2"></div>
+  </div>
+</details>
+
+</div>
+<script src="docx.umd.js"></script>
+<script src="doc.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const lines = v => v.split('\n').map(x => x.trim()).filter(Boolean);
+const KEEP = ['khoi','capTren','coQuan','kyHieu','diaDanh','quyen','nguoiKy','noiNhan'];
+const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const say = (id, t, bad) => { $(id).className = 'st' + (bad ? ' err' : ''); $(id).textContent = t; };
+
+let S = Object.assign({ khoi:'DANG', capTren:'', coQuan:'', kyHieu:'', diaDanh:'', quyen:['T/M Chi ủy','Bí thư'], nguoiKy:'', noiNhan:['- Lưu Chi bộ.'] }, get('tt-donvi', {}));
+S.loai = 'KH'; S.so = ''; S.ngay = today(); S.trichYeu = ''; S.kinhGui = []; S.blocks = [];
+if (!S.coQuan) $('dvBox').open = true;
+
+const TXT = ['capTren','coQuan','kyHieu','diaDanh','nguoiKy','so','ngay','trichYeu'], LST = ['quyen','noiNhan','kinhGui'];
+const segSet = (id, v) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+const saveDv = () => { const o = {}; KEEP.forEach(k => o[k] = S[k]); put('tt-donvi', o); };
+TXT.forEach(k => { $(k).value = S[k] || ''; $(k).addEventListener('input', e => { S[k] = e.target.value; if (KEEP.includes(k)) saveDv(); }); });
+LST.forEach(k => { $(k).value = (S[k] || []).join('\n'); $(k).addEventListener('input', e => { S[k] = lines(e.target.value); if (KEEP.includes(k)) saveDv(); }); });
+segSet('khoi', S.khoi); segSet('loai', S.loai);
+$('khoi').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.khoi = b.dataset.v; segSet('khoi', S.khoi);
+  if (S.khoi === 'NN' && S.quyen.join() === 'T/M Chi ủy,Bí thư') { S.quyen = ['TM. Ủy ban nhân dân','Chủ tịch']; $('quyen').value = S.quyen.join('\n'); } saveDv(); };
+$('loai').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.loai = b.dataset.v; segSet('loai', S.loai); $('kgWrap').hidden = S.loai !== 'CV'; };
+
+const SKEL = {
+  KH: 'Thực hiện [loại văn bản] số [số, ký hiệu], ngày [ngày] của [cơ quan cấp trên] về [trích yếu], {DV} xây dựng Kế hoạch triển khai thực hiện như sau:\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\n- [nội dung]\n2. Yêu cầu\n- [nội dung]\nII. NỘI DUNG\n- [nội dung]\nIII. TỔ CHỨC THỰC HIỆN\n- Giao đồng chí [họ tên] theo dõi, tổng hợp, báo cáo kết quả về [cấp trên] trước ngày [ngày]./.',
+  CV: 'Thực hiện [loại văn bản] số [số, ký hiệu], ngày [ngày] của [cơ quan cấp trên] về [trích yếu], {DV} đề nghị [các đơn vị] thực hiện một số nội dung sau:\n- [nội dung]\n- [nội dung]\nĐề nghị [các đơn vị] quan tâm, triển khai thực hiện./.',
+  HD: 'Thực hiện [loại văn bản] số [số, ký hiệu], ngày [ngày] của [cơ quan cấp trên], {DV} hướng dẫn thực hiện như sau:\nI. MỤC ĐÍCH, YÊU CẦU\n- [nội dung]\nII. NỘI DUNG HƯỚNG DẪN\n1. [nội dung]\n2. [nội dung]\nIII. TỔ CHỨC THỰC HIỆN\n- [nội dung]./.',
+  TB: 'Thực hiện [loại văn bản] số [số, ký hiệu], ngày [ngày] của [cơ quan cấp trên], {DV} thông báo như sau:\n- [nội dung]\nĐề nghị [các đơn vị, cá nhân] thực hiện./.'
+};
+$('skel').onclick = () => { $('body').value = SKEL[S.loai].replace('{DV}', S.coQuan || '[đơn vị]'); };
+
+const kindOf = x => /^[IVXLC]+\.\s/.test(x) ? 'h1' : (/^\d+(\.\d+)*\.\s/.test(x) && x.length < 160) ? 'h2' : (/^[a-zđ]\)\s/.test(x) && x.length < 160) ? 'h3' : 'p';
+const clean = x => x.replace(/\*\*/g, '').replace(/^#+\s*/, '').replace(/^[•*]\s+/, '- ').trim();
+const parseBody = t => t.split('\n').map(clean).filter(Boolean).map(x => ({ k: kindOf(x), t: x }));
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+
+async function build() {
+  if (!S.coQuan.trim()) { $('dvBox').open = true; throw new Error('Hãy điền tên đơn vị trong mục "Nhóm và đơn vị ban hành".'); }
+  const txt = $('body').value.trim() || SKEL[S.loai].replace('{DV}', S.coQuan);
+  S.blocks = parseBody(txt);
+  if (!S.trichYeu.trim()) S.trichYeu = S.loai === 'CV' ? '[trích yếu]' : '[trích yếu]';
+  const data = await b64(await docx.Packer.toBlob(VB.buildDocx(docx, S)));
+  if (S.trichYeu === '[trích yếu]') S.trichYeu = '';
+  return data;
+}
+$('mkNew').onclick = async () => {
+  say('st2', 'Đang tạo…');
+  try { const d = await build(); await Word.run(async ctx => { ctx.application.createDocument(d).open(); await ctx.sync(); }); say('st2', 'Đã mở văn bản mới. Chỗ tô vàng là chỗ cần điền.'); }
+  catch (e) { say('st2', e.message || String(e), 1); }
+};
+$('mkHere').onclick = async () => {
+  say('st2', 'Đang chèn…');
+  try { const d = await build(); await Word.run(async ctx => { ctx.document.getSelection().insertFileFromBase64(d, 'Replace'); await ctx.sync(); }); say('st2', 'Đã chèn vào văn bản.'); }
+  catch (e) { say('st2', e.message || String(e), 1); }
+};
+
+// --- chuẩn hóa thể thức ---
+$('fmtSel').onclick = async () => {
+  say('st1', 'Đang chuẩn hóa…');
+  try {
+    await Word.run(async ctx => {
+      const sel = ctx.document.getSelection(); sel.load('isEmpty'); await ctx.sync();
+      if (sel.isEmpty) throw new Error('Hãy bôi đen phần nội dung cần chuẩn hóa trước.');
+      const ps = sel.paragraphs; ps.load('items/text,items/tableNestingLevel'); await ctx.sync();
+      let n = 0;
+      for (let i = ps.items.length - 1; i >= 0; i--) {
+        const p = ps.items[i]; if (p.tableNestingLevel > 0) continue;
+        const raw = p.text, t = clean(raw);
+        if (!t) { if (ps.items.length > 1) p.delete(); continue; }
+        const k = kindOf(t), fin = k === 'h1' ? t.toUpperCase() : t;
+        if (fin !== raw) p.insertText(fin, 'Replace');
+        p.font.set({ name: 'Times New Roman', size: 14, bold: k !== 'p', italic: k === 'h3', underline: 'None', color: '#000000' });
+        p.set({ alignment: 'Justified', firstLineIndent: 28.35, leftIndent: 0, spaceBefore: 3, spaceAfter: 3, lineSpacing: 16.1 });
+        n++;
+      }
+      await ctx.sync();
+      const hits = sel.search('\\[*\\]', { matchWildcards: true }); hits.load('items'); await ctx.sync();
+      hits.items.forEach(h => h.font.highlightColor = 'Yellow');
+      await ctx.sync();
+      say('st1', 'Đã chuẩn hóa ' + n + ' đoạn.');
+    });
+  } catch (e) { say('st1', e.message || String(e), 1); }
+};
+$('fmtAll').onclick = async () => {
+  say('st1', 'Đang chuẩn hóa…');
+  try {
+    await Word.run(async ctx => { ctx.document.body.font.name = 'Times New Roman'; await ctx.sync(); });
+    say('st1', 'Đã đổi toàn văn bản sang Times New Roman. Lề trang chỉnh ở Layout → Margins: trên 2, dưới 2, trái 3, phải 1,5 cm.');
+  } catch (e) { say('st1', e.message || String(e), 1); }
+};
+$('ngay').value = S.ngay;
+Office.onReady(info => { if (info.host !== Office.HostType.Word) say('st2', 'Hãy mở trong Microsoft Word.', 1); });
+}
+</script>
+</body>
+</html>
